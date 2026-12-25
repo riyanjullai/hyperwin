@@ -30,7 +30,7 @@ object RootAccess {
         } else {
             val output = process.inputStream.bufferedReader().use { it.readText() }.trim()
             val isRoot = process.exitValue() == 0 &&
-                Regex("""uid=0(?:\\(|\\s)""").containsMatchIn(output)
+                Regex("""uid=0([ (]|$)""").containsMatchIn(output)
             Probe(isRoot, output.ifEmpty { "su exited with code ${process.exitValue()}." })
         }
     } catch (error: Exception) {
