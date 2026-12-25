@@ -24,8 +24,15 @@ jobs:
 
       - name: Install Android build components
         run: |
+          sudo apt-get update
+          sudo apt-get install -y autoconf automake libtool pkg-config curl patch make
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018" "cmake;3.22.1"
+
+      - name: Build Android machine-prep static libraries
+        run: |
+          printf 'sdk.dir=%s\n' "$ANDROID_HOME" > local.properties
+          bash tools/third_party/build.sh android
 
       - name: Assemble debug APK
         run: >-
