@@ -38,7 +38,13 @@ unpack $CJSON v1.7.18.tar.gz
 if [ "$TARGET" = android ]; then
   SDK=$(sed -n 's/^sdk.dir=//p' "$ROOT/local.properties")
   NDK=$SDK/ndk/$(sed -n 's/.*ndkVersion = "\(.*\)"/\1/p' "$ROOT/app/build.gradle.kts")
-  BIN=$NDK/toolchains/llvm/prebuilt/darwin-x86_64/bin
+  HOST_TAG=linux-x86_64
+  case "$(uname -s)" in
+    Darwin) HOST_TAG=darwin-x86_64 ;;
+    Linux) HOST_TAG=linux-x86_64 ;;
+    *) echo "Unsupported build host: $(uname -s)" >&2; exit 1 ;;
+  esac
+  BIN=$NDK/toolchains/llvm/prebuilt/$HOST_TAG/bin
   export CC=$BIN/aarch64-linux-android34-clang AR=$BIN/llvm-ar RANLIB=$BIN/llvm-ranlib
   HOST=--host=aarch64-linux-android
   export CFLAGS="-O2 -fPIC"
