@@ -767,6 +767,20 @@ class HomeScreen(
 
     private fun advanced(running: Boolean, machine: Machine): View {
         val rows = mutableListOf<View>(
+            Ui.row(ctx, "Root access", "Check whether KernelSU / KernelSU Next can grant HyperWin a root shell.", Ui.chevron(ctx)) {
+                (ctx as? android.app.Activity)?.let { activity ->
+                    RootAccess.check(activity) { probe ->
+                        MaterialAlertDialogBuilder(ctx)
+                            .setTitle(if (probe.granted) "Root access granted" else "Root access unavailable")
+                            .setMessage(
+                                if (probe.granted) "HyperWin successfully ran a harmless identity check as root.\\n\\n${probe.output}\\n\\nThis test does not modify system settings."
+                                else "HyperWin could not obtain a root shell. Approve the KernelSU prompt if it appears, then try again.\\n\\n${probe.output}"
+                            )
+                            .setPositiveButton("OK", null)
+                            .show()
+                    }
+                }
+            }.keepVisibleWhenCollapsed(),
             Ui.row(ctx, "Logs", "What the virtual machine printed while starting.", Ui.chevron(ctx)) { actions.showLogs() }
                 .keepVisibleWhenCollapsed(),
             Ui.switchRow(ctx, "Update HyperWin drivers",
