@@ -22,7 +22,7 @@ fetch() {  # name url
   [ -f "$TP/dl/$(basename "$2")" ] || curl -fL -o "$TP/dl/$(basename "$2")" "$2"
 }
 fetch $WIMLIB https://wimlib.net/downloads/$WIMLIB.tar.gz
-fetch $NTFS https://tuxera.com/opensource/$NTFS.tgz
+fetch $NTFS https://mirror.nju.edu.cn/buildroot/ntfs-3g/$NTFS.tgz
 fetch $HIVEX https://download.libguestfs.org/hivex/$HIVEX.tar.gz
 fetch $CJSON https://github.com/DaveGamble/cJSON/archive/refs/tags/v1.7.18.tar.gz
 unpack() {  # dir archive [patch]
